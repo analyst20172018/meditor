@@ -1,0 +1,13 @@
+# Cargo build output
+/target/
+
+# Python environment and bytecode for the Windows workflow test
+/.venv/
+__pycache__/
+*.py[cod]
+
+# Local Windows and Visual Studio state
+/.vs/
+*.exe.WebView2/
+Thumbs.db
+Desktop.ini

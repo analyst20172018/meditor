@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+  font: 14px/1.5 "Segoe UI Variable Text","Segoe UI",sans-serif;
+  color: #242d2b;
+  background: #fff;
+  --accent: #216650;
+  --line: #dce3df;
+  --muted: #596961;
+}
+* { box-sizing: border-box }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden }
+button,input { font: inherit }
+button { cursor: pointer; color: inherit; border: 0; background: transparent }
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+button:disabled { cursor: default; opacity: .46 }
+[hidden] { display: none !important }
+#bar { flex: 0 0 56px; padding: 0 22px; display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--line); background: #fafcfb; user-select: none }
+.brand { display: inline-flex; gap: 9px; align-items: center; letter-spacing: -.025em; font-size: 15px }
+.brand-mark { display: grid; place-items: center; width: 27px; height: 28px; color: #fff; background: #255a49; border-radius: 6px; font: bold 20px Georgia,serif }
+#menus { display: flex; gap: 2px; padding-left: 15px; border-left: 1px solid var(--line) }
+#menus button { border-radius: 5px; padding: 5px 10px }
+#menus button:hover,#menus [aria-expanded=true] { background: #e8eee9 }
+.save,.primary { border-radius: 5px; background: var(--accent); color: white; font-weight: 600; padding: 5px 17px }
+.save { margin-left: auto }
+.save:hover,.primary:hover { background:#174e3c }
+#find-bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 22px; background: #fafcfb; border-bottom: 1px solid var(--line) }
+#find-bar label { font-weight: 600 }
+#find-query { flex: 1 1 12em; min-width: 6em; max-width: 24em; padding: 4px 8px; color: inherit; background: #fff; border: 1px solid #718078; border-radius: 4px }
+#find-count { min-width: 6em; color: var(--muted); font-variant-numeric: tabular-nums }
+.find-actions { display: flex; gap: 8px }
+.find-actions button { padding: 4px 12px; border: 1px solid #718078; border-radius: 5px }
+.find-actions button:hover:enabled { background: #e8eee9 }
+::highlight(find-match) { background-color: #ffe4a3; color: #242d2b }
+::highlight(find-current) { background-color: #216650; color: white; text-decoration: underline }
+#workspace { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable both-edges; }
+#editor { max-width: 77ch; width: calc(100% - 80px); margin: 0 auto; padding: 48px 0 30vh; min-height: 100%; font-size: 17px; line-height: 1.65; overflow-wrap: anywhere; caret-color: var(--accent); position: relative; outline: none; container-type: inline-size }
+#editor :first-child { scroll-margin-top: 18px }
+#editor > :first-child { margin-top: 0 }
+#editor[data-empty=true]::before { content: "Start writing…"; position: absolute; color: #65756d; pointer-events: none }
+#editor p { margin: 0 }
+#editor p.blank { height: .85em; line-height: .85; margin: 0 }
+#editor > p.blank:last-child { height: 1.65em; line-height: 1.65 }
+#editor h1,#editor h2,#editor h3,#editor h4,#editor h5,#editor h6 { font-family: "Segoe UI Variable Display","Segoe UI",sans-serif; line-height: 1.23; color: #182b22; margin: 1.3em 0 .45em; letter-spacing: -.028em }
+#editor h1 { font-size: 2.24em; font-weight: 690 }
+#editor h2 { font-size: 1.59em; font-weight: 660 }
+#editor h3 { font-size: 1.28em }
+#editor h4,#editor h5,#editor h6 { font-size: 1.08em }
+#editor blockquote { margin: 1em 0; border-left: 3px solid #6f9a84; padding: .15em 1.2em; color: #486255 }
+#editor blockquote > :last-child { margin-bottom: 0 }
+#editor ul,#editor ol { padding-left: 1.65em; margin: .55em 0 1em }
+#editor li { padding-left: .1em }
+/* Align the caret on an unindented blank line with the page, at any list depth. */
+#editor .list-gap { margin-inline-start: calc(100% - 100cqi) }
+#editor li > ul,#editor li > ol { margin: .1em 0 }
+#editor li:has(> input[type=checkbox]) { list-style: none }
+#editor input[type=checkbox] { accent-color: var(--accent); cursor: pointer }
+#editor code { font: .9em/1.5 Consolas,monospace; background: #eff3f0; border-radius: 4px; padding: .08em .27em }
+#editor pre { white-space: pre-wrap; tab-size: 4; background: #f4f6f4; border: 1px solid var(--line); padding: 14px 18px; border-radius: 6px }
+#editor pre code { background: transparent; padding: 0 }
+#editor a,#editor [data-href] { color: #17684f; text-decoration: underline; text-underline-offset: .15em; cursor: text }
+#editor img { max-width: 100%; height: auto; vertical-align: middle; border-radius: 4px }
+#editor [data-image].missing { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; outline: 1px dashed #aa8d64; border-radius: 3px; padding: 4px 8px; color: #664a27; font-size: .9em; cursor: pointer }
+.missing-path { font-family: Consolas, monospace; overflow-wrap: anywhere }
+.missing button { text-decoration: underline; padding: 0 }
+#editor hr { border: 0; border-top: 1px solid #b9c9bf; margin: 1.5em 0 }
+#editor .table-scroll { overflow-x: auto; padding: 2px 0 }
+#editor table { border-spacing: 0; border-collapse: separate; width: 100%; font-size: .94em; border: 1px solid #c8d4cd; border-radius: 5px }
+#editor :is(th,td) { min-width: 3em; padding: 7px 12px; text-align: left; vertical-align: top; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line) }
+#editor table.sized { table-layout: fixed }
+#editor th { --resize-hit-width: 12px; position: relative; background: #f0f4f1; font-weight: 640 }
+/* Generated grips leave no extra caret stops in editable header text. */
+#editor th::before { content: ""; position: absolute; z-index: 1; inset: 0 0 0 auto; width: var(--resize-hit-width); cursor: col-resize; user-select: none }
+#editor th::after { content: ""; position: absolute; pointer-events: none; right: 2px; top: 50%; width: 2px; height: 14px; transform: translateY(-50%); border-radius: 2px; background: #718078 }
+#editor th:is(:hover,.resizing)::after { width: 3px; height: 100%; background: var(--accent) }
+#editor.resizing-column { cursor: col-resize; user-select: none }
+@media(any-pointer: coarse) {
+  #editor th { --resize-hit-width: 24px; padding-right: var(--resize-hit-width) }
+}
+#editor tr > :last-child { border-right: 0 }
+#editor tbody tr:last-child > * { border-bottom: 0 }
+#editor [data-active-cell] { outline: 2px solid var(--accent); outline-offset: -2px }
+#editor [data-s] { white-space: pre-wrap }
+::selection { background: #c5dfd1 }
+footer { flex: 0 0 34px; display: flex; align-items: center; padding: 0 22px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: #fafcfb; gap: 12px; user-select: none }
+.document-name { font-weight: 600; max-width: 42vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.file-state { padding-left: 12px; border-left: 1px solid var(--line); }
+#words { margin-left: auto }
+#popup { position: fixed; z-index: 3; min-width: 215px; max-height: 80vh; overflow-y: auto; padding: 5px; border: 1px solid #cbd6cf; background: #fff; box-shadow: 0 7px 24px #172a201f; border-radius: 7px; }
+#popup button { display: flex; align-items: center; gap: 25px; padding: 6px 10px; text-align: left; width: 100%; border-radius: 4px; }
+#popup button:is(:hover,:focus-visible):enabled { background: #e9f1eb; outline: none }
+kbd { margin-left: auto; font: 12px "Segoe UI",sans-serif; color: var(--muted) }
+#popup hr { border: none; border-top: 1px solid var(--line); margin: 4px }
+dialog { padding: 24px; width: min(420px,90vw); border-radius: 10px; color: inherit; border: 1px solid #c5d2c9; box-shadow: 0 16px 64px #162b2330; }
+dialog::backdrop { background: #1b2b212e }
+dialog h2 { margin: 0 0 18px; font-size: 21px; line-height: 1.25; letter-spacing: -.025em }
+#dialog-content { display: grid; gap: 12px }
+dialog label { display: grid; gap: 5px; font-weight: 600 }
+dialog input { font-weight: 400; padding: 7px 9px; border: 1px solid #89998f; color: inherit; border-radius: 4px; min-width: 0 }
+dialog p { margin: 0; overflow-wrap: anywhere }
+dialog img { max-width: 100%; max-height: 170px; object-fit: contain; justify-self: start }
+#dialog-actions { margin-top: 24px; display: flex; justify-content: flex-end; gap: 8px }
+#dialog-actions button,.secondary { border-radius: 5px; border: 1px solid #bdcbc1; padding: 5px 14px; }
+#dialog-actions .primary { border-color: var(--accent) }
+#notice { position: fixed; bottom: 45px; left: 50%; transform: translateX(-50%); max-width: 80vw; padding: 9px 16px; background: #313e36; color: white; border-radius: 5px; z-index: 5 }
+@media(max-width: 650px) {
+  #bar { padding: 0 12px; gap: 9px }
+  #find-bar { padding-inline: 12px }
+  #menus { padding-left: 7px }
+  #menus button { padding: 5px 7px }
+  #editor { width: calc(100% - 40px); padding-top: 30px }
+}
+@media(forced-colors: active) {
+  ::highlight(find-match) { background-color: Mark; color: MarkText; text-decoration: underline }
+  ::highlight(find-current) { background-color: Highlight; color: HighlightText; text-decoration: double underline }
+  #editor th::after { background: ButtonText; forced-color-adjust: none }
+  #editor th:is(:hover,.resizing)::after { background: Highlight }
+  #editor [data-active-cell],button:focus-visible,input:focus-visible { outline: 2px solid Highlight }
+  button,.brand-mark { border: 1px solid ButtonText }
+}

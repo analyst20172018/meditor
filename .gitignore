@@ -11,3 +11,8 @@ __pycache__/
 *.exe.WebView2/
 Thumbs.db
 Desktop.ini
+
+# Vibecoding artifacts
+/.agents/
+AGENTS.md
+CLAUDE.md

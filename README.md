@@ -2,6 +2,8 @@
 
 MEditor is a Windows desktop app for editing Markdown directly on the rendered page. Type a heading, correct a table cell, or insert a PNG or JPEG at the caret. MEditor saves ordinary UTF-8 Markdown. When sharing a guide, include its referenced image files so the pictures open in another editor.
 
+![MEditor displaying a Markdown guide with the Ctrl+F table cell selected and a checklist below it](docs/meditor-screenshot.png)
+
 ## Build and run on Windows
 
 Building from source requires the stable Rust MSVC toolchain and Visual Studio C++ Build Tools with a Windows SDK. Running the app requires the Microsoft Edge WebView2 Runtime. The executable bundles the editor interface and works offline.
